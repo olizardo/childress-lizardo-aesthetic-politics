@@ -182,8 +182,10 @@ p_fig1 <- ggplot(var_coords, aes(x = Dim.1, y = Dim.2, color = Response, label =
   labs(
     title = "Cloud of Active Photograph Evaluation Modalities (MCA Dims 1 & 2)",
     subtitle = "Multiple Correspondence Analysis of 20 photograph evaluations across 4 response categories (N = 1,211)",
-    x = "Dimension 1: Aestheticized Engagement vs. Indifference (6.4% of Inertia)",
-    y = "Dimension 2: Highbrow Asceticism vs. Popular Conventionality (5.0% of Inertia)"
+    x = sprintf("Dimension 1: Aestheticized Engagement vs. Indifference (%.1f%% of Inertia)",
+                mca_res$eig[1, 2]),
+    y = sprintf("Dimension 2: Highbrow Asceticism vs. Popular Conventionality (%.1f%% of Inertia)",
+                mca_res$eig[2, 2])
   ) +
   annotate("text", x = -1.70, y = 2.75, label = "Ascetic Highbrow\n(Difficult/Unconventional Beautiful)", fontface = "italic", size = 3.2, color = "gray30", hjust = 0) +
   annotate("text", x = 4.30, y = 2.75, label = "Conventional Dislike\n(Unconventional Ugly)", fontface = "italic", size = 3.2, color = "gray30", hjust = 1) +
@@ -234,8 +236,10 @@ p_fig2 <- ggplot(sup_coords, aes(x = Dim.1, y = Dim.2, label = Label)) +
   labs(
     title = "Cloud of Supplementary Socio-Demographic Modalities in MCA Space",
     subtitle = "Centroid positions of social classes, demographics, and political orientations",
-    x = "Dimension 1: Aestheticized Engagement vs. Indifference (6.4% of Inertia)",
-    y = "Dimension 2: Highbrow Asceticism vs. Popular Conventionality (5.0% of Inertia)"
+    x = sprintf("Dimension 1: Aestheticized Engagement vs. Indifference (%.1f%% of Inertia)",
+                mca_res$eig[1, 2]),
+    y = sprintf("Dimension 2: Highbrow Asceticism vs. Popular Conventionality (%.1f%% of Inertia)",
+                mca_res$eig[2, 2])
   )
 
 ggsave(here("Plots", "sup-cloud.png"), plot = p_fig2, width = 9.5, height = 7.5, units = "in", dpi = 300)

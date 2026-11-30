@@ -468,8 +468,10 @@ p_fig7 <- ggplot(pca_clust_df, aes(x = Dim.1, y = Dim.2, color = Cluster_Group))
   labs(
     title = "Hierarchical Clustering on Principal Components (HCPC) in PCA Space",
     subtitle = "Cloud of respondents (N = 1,211) colored by the four aesthetic clusters with 90% confidence ellipses",
-    x = "Dimension 1: Politicized Moral Aesthetics (23.8% of Inertia)",
-    y = "Dimension 2: Autonomist Cancel Culture (19.4% of Inertia)"
+    x = sprintf("Dimension 1: Politicized Moral Aesthetics (%.1f%% of Variance)",
+                pca_res$eig[1, 2]),
+    y = sprintf("Dimension 2: Autonomist Cancel Culture (%.1f%% of Variance)",
+                pca_res$eig[2, 2])
   )
 
 ggsave(here("Plots", "pca-hcpc-clusters.png"), plot = p_fig7, width = 9.5, height = 7.5, units = "in", dpi = 300)

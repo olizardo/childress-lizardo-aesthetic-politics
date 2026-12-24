@@ -3,7 +3,8 @@
 This repository contains the complete reproducibility package for the article
 
 > Clayton Childress and Omar Lizardo. "An Impure Gaze: Aesthetic, Moral, and
-> Political Evaluation in the United States." *Socius* (forthcoming).
+> Political Evaluation in the United States." *Socius* (forthcoming),
+> https://doi.org/10.1177/23780231261515577.
 
 The study investigates the relationship between:
 
